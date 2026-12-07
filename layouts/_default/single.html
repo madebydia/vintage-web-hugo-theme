@@ -75,7 +75,7 @@
             
             {{ with .Params.featured_image }}
             <div class="featured-image" style="text-align: center; margin: 12px 0;">
-                <img src="{{ . }}" alt="{{ $.Title }}" style="max-width: 100%; border: 2px outset var(--border-dark);">
+                <img src="{{ . | absURL }}" alt="{{ $.Title }}" style="max-width: 100%; border: 2px outset var(--border-dark);">
             </div>
             {{ end }}
         </header>
