@@ -317,6 +317,30 @@ hugo --theme=vintage-web-hugo-theme --minify
 - Efficient Hugo templating
 - Fast loading times
 
+## Demo deployment and gotchas
+
+The exampleSite demo auto-deploys to GitHub Pages at
+[madebydia.com/vintage-web-hugo-theme/](https://madebydia.com/vintage-web-hugo-theme/)
+(subpath of the user-site domain) via `.github/workflows/hugo.yml` on every
+push to `master`. The workflow builds `exampleSite/` with Hugo Extended
+0.163.0 using `--panicOnWarning --printUnusedTemplates --printPathWarnings`:
+**any Hugo warning fails the build**, and templates/partials only count as
+"used" when reached from the base template.
+
+Subpath rules that have bitten before:
+
+- `relLangURL`/`relURL` do NOT prepend the baseURL subpath. Build links with
+  `.Page.RelPermalink` or concatenate with the site base URL — never
+  string-concatenate root-relative paths like `/categories/...`. Same applies
+  to shortcodes emitting HTML (the badge shortcode prepends the base URL).
+- JS must take paths from templates (data attributes), not hardcode `/`.
+- Demo-only config belongs in `exampleSite/hugo.toml` **in its own
+  `[params]` table** — a param nested under `[pagination]` silently does
+  nothing. Parse TOML after config edits.
+- og:image defaults to `images/screenshot.png` (or the post featured image);
+  footer 88x31 badges are local PNGs via the badge shortcode — never
+  third-party placeholder services.
+
 ## Contributing
 
 1. Fork the repository
