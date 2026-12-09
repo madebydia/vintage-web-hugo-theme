@@ -45,7 +45,7 @@
     
     {{ block "head" . }}{{ end }}
 </head>
-<body>
+<body data-site-base="{{ .Site.BaseURL }}">
     <!-- Browser Chrome Effect -->
     {{ if .Site.Params.show_browser_chrome }}
     <div class="browser-chrome" aria-hidden="true">

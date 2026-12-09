@@ -203,19 +203,25 @@ function activateRetroMode() {
     initCursorTrail();
 }
 
+// Site base URL (honors baseURL subpath, e.g. /vintage-web-hugo-theme/)
+function getSiteBase() {
+    var base = document.body.getAttribute('data-site-base') || '';
+    return base.replace(/\/+$/, '');
+}
+
 // Keyboard navigation
 function initKeyboardNavigation() {
     document.addEventListener('keydown', function(e) {
         // Alt + H for home
         if (e.altKey && e.key === 'h') {
             e.preventDefault();
-            window.location.href = '/';
+            window.location.href = getSiteBase();
         }
         
         // Alt + P for posts
         if (e.altKey && e.key === 'p') {
             e.preventDefault();
-            window.location.href = '/posts/';
+            window.location.href = getSiteBase() + '/posts/';
         }
         
         // Escape to minimize all windows

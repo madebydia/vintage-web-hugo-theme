@@ -63,7 +63,7 @@
         
         {{ if gt (len $posts) 5 }}
         <div style="text-align: center; margin-top: 12px;">
-            <a href="{{ "/posts/" | relLangURL }}" class="btn">View All Posts</a>
+            <a href="{{ (site.GetPage "/posts").RelPermalink }}" class="btn">View All Posts</a>
         </div>
         {{ end }}
     </div>

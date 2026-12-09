@@ -28,12 +28,12 @@
                     <div><a href="{{ .Site.BaseURL }}">🏠 Home</a></div>
                     {{ $posts := where .Site.RegularPages "Type" "posts" }}
                     {{ if $posts }}
-                    <div><a href="{{ "/posts/" | relLangURL }}">📝 All Posts</a></div>
+                    <div><a href="{{ (site.GetPage "/posts").RelPermalink }}">📝 All Posts</a></div>
                     {{ end }}
-                    <div><a href="{{ "/categories/" | relLangURL }}">📂 Categories</a></div>
-                    <div><a href="{{ "/tags/" | relLangURL }}">🏷️ Tags</a></div>
+                    <div><a href="{{ (site.GetPage "/categories").RelPermalink }}">📂 Categories</a></div>
+                    <div><a href="{{ (site.GetPage "/tags").RelPermalink }}">🏷️ Tags</a></div>
                     {{ with .Site.Language.Locale }}
-                    <div><a href="{{ "/index.xml" | relLangURL }}">📡 RSS Feed</a></div>
+                    <div><a href="{{ site.BaseURL }}index.xml">📡 RSS Feed</a></div>
                     {{ end }}
                 </div>
                 

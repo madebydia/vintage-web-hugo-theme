@@ -51,7 +51,7 @@
     <ul>
         {{ range .Site.RegularPages.GroupByDate "2006-01" }}
         <li>
-            <a href="{{ "/posts/" | relLangURL }}">
+            <a href="{{ (site.GetPage "/posts").RelPermalink }}">
                 {{ .Key }} ({{ len .Pages }})
             </a>
         </li>
